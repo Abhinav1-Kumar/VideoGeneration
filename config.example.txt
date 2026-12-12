@@ -1,0 +1,44 @@
+# vidgen configuration. Rename (or copy) this file to config.txt, in the folder you run the commands from,
+# then edit it.
+# Format: KEY=VALUE, one per line; lines starting with # are ignored. Environment variables with the same
+# name override this file. config.txt holds your API keys: never commit or share it.
+#
+# With nothing set, everything runs on mocks: offline, free, and the output is placeholder content.
+
+# ---------------------------------------------------------------- LLM agents (Screenwriter, Screenplay Editor,
+#                                                                   Keyframe Director, Motion Director, chat router)
+# mock | anthropic
+VIDGEN_LLM_BACKEND=mock
+VIDGEN_LLM_MODEL=claude-opus-5-5
+# Your Anthropic API key (https://console.anthropic.com). Not needed if you signed in with `ant auth login`.
+# ANTHROPIC_API_KEY=sk-ant-...
+
+# ---------------------------------------------------------------- Image and video generation
+# mock | fal. fal.ai serves every image and video model in the catalog except Runway Gen-4.5 and Wan 2.1
+# (`uv run vg models` lists what the configured backend serves).
+VIDGEN_PROVIDER_BACKEND=mock
+# Your fal.ai API key (https://fal.ai/dashboard/keys), needed for VIDGEN_PROVIDER_BACKEND=fal
+# FAL_KEY=...
+# Default models for new projects; each project can choose its own
+VIDGEN_DEFAULT_IMAGE_MODEL=nano-banana-pro
+VIDGEN_DEFAULT_VIDEO_MODEL=veo-3.1
+
+# ---------------------------------------------------------------- Eval judges
+# Backend of the LLM judges: mock | anthropic (default: same as VIDGEN_LLM_BACKEND)
+# VIDGEN_EVAL_JUDGE_BACKEND=anthropic
+VIDGEN_EVAL_JUDGE_MODEL=claude-opus-5-5
+
+# ---------------------------------------------------------------- Storage
+# SQLite file by default. For Postgres in Docker see docker-compose.yml.
+VIDGEN_DATABASE_URL=sqlite:///var/vidgen.db
+VIDGEN_MEDIA_ROOT=var/media
+
+# ---------------------------------------------------------------- Logging
+# The log file gets everything at this level. DEBUG = the full JSON every agent and judge receives (system prompt
+# + input) and returns, every image/video prompt with its parameters, and HTTP request bodies.
+VIDGEN_LOG_LEVEL=DEBUG
+VIDGEN_LOG_FILE=var/logs/vidgen.log
+
+# ---------------------------------------------------------------- Web app
+# Signs the session cookie: set a long random value anywhere but your own machine.
+VIDGEN_SESSION_SECRET=dev-insecure-change-me

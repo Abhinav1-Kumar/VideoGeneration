@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+var/
+.env
+config.txt
+.import_linter_cache/
+*.egg-info/
+.DS_Store

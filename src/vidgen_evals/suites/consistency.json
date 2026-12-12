@@ -1,0 +1,18 @@
+{
+  "name": "consistency",
+  "description": "Briefs with one recurring character, prop and location described in detail and present in every shot, which stresses consistency across frames (the character, prop, location and keyframe judges).",
+  "cases": [
+    {
+      "id": "barista",
+      "brief": "Three shots in a small corner cafe with a wooden counter, a chalkboard menu and a brass espresso machine, in warm morning light. Mira, a barista in her late 20s with a short black bob, round glasses and an olive apron over a striped shirt, steams milk, pours a fox shape into the latte foam of a white ceramic cup, then slides the cup across the counter and smiles.",
+      "target_duration_s": 18,
+      "tags": ["character", "prop", "location"]
+    },
+    {
+      "id": "robot-garden",
+      "brief": "Pip, a knee-high white robot with a round body, one blue camera eye and an orange antenna, rolls across grey lunar dust carrying a dented tin watering can, waters a single green sprout in a glass dome garden on the moon, and watches the Earth rise behind the dome.",
+      "target_duration_s": 20,
+      "tags": ["character", "prop", "location"]
+    }
+  ]
+}

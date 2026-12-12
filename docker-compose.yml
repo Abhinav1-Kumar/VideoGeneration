@@ -1,0 +1,26 @@
+# Postgres for local development. The app runs on the host and connects to it:
+#   docker compose up -d
+#   uv sync --extra postgres
+#   export VIDGEN_DATABASE_URL=postgresql+psycopg://vidgen:vidgen@localhost:5432/vidgen VIDGEN_AUTO_CREATE_SCHEMA=false
+#   uv run alembic -n core upgrade head && uv run alembic -n chat upgrade head && uv run alembic -n evals upgrade head
+#   uv run vidgen-web
+# Data lives in the `pgdata` volume (survives restarts; `docker compose down -v` deletes it).
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: vidgen
+      POSTGRES_PASSWORD: vidgen  # local development only
+      POSTGRES_DB: vidgen
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vidgen -d vidgen"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:

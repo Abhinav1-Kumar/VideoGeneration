@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vidgen</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <section id="login" class="screen hidden">
+    <form id="login-form" class="card narrow">
+      <h1>vidgen</h1>
+      <p class="muted">Development sign-in: any email works.</p>
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Name <input name="display_name" autocomplete="name"></label>
+      <button type="submit">Sign in</button>
+      <p class="error" id="login-error"></p>
+    </form>
+  </section>
+
+  <section id="app" class="screen hidden">
+    <aside id="sidebar">
+      <header>
+        <strong>vidgen</strong>
+        <span id="whoami" class="muted"></span>
+        <button id="logout" class="link">Sign out</button>
+      </header>
+
+      <h2>Projects</h2>
+      <ul id="projects" class="list"></ul>
+      <details id="new-project">
+        <summary>New project</summary>
+        <form id="project-form">
+          <label>Name <input name="name" required></label>
+          <div class="row">
+            <label>Aspect <select name="aspect_ratio"><option>16:9</option><option>9:16</option><option>1:1</option></select></label>
+            <label>Resolution <select name="resolution"><option>720p</option><option>1080p</option></select></label>
+          </div>
+          <label>Image model <select name="image_model"></select></label>
+          <label>Video model <select name="video_model"></select></label>
+          <label>Visual style <input name="visual_style" placeholder="e.g. warm 35mm film, soft light"></label>
+          <label class="inline"><input type="checkbox" name="generate_audio"> Native audio (if the model has it)</label>
+          <label class="inline"><input type="checkbox" name="auto_approve"> Skip reviews (auto-approve)</label>
+          <button type="submit">Create</button>
+          <p class="error" id="project-error"></p>
+        </form>
+      </details>
+
+      <div id="conversations-block" class="hidden">
+        <h2>Videos <button id="new-conversation" class="link">+ New</button></h2>
+        <ul id="conversations" class="list"></ul>
+      </div>
+    </aside>
+
+    <main id="chat">
+      <div id="empty" class="muted center">Pick or create a project, then start a new video.</div>
+      <div id="messages" class="hidden"></div>
+      <form id="composer" class="hidden">
+        <textarea name="content" rows="2" placeholder="Describe your video, approve, or ask for changes…"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </main>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

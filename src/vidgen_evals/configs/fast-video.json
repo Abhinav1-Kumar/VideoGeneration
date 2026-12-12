@@ -1,0 +1,5 @@
+{
+  "name": "fast-video",
+  "description": "Cheaper video model for every case.",
+  "render": {"video_model": "veo-3.1-fast"}
+}

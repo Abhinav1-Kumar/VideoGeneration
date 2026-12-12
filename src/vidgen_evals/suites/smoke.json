@@ -1,0 +1,27 @@
+{
+  "name": "smoke",
+  "description": "Three short briefs covering a character piece, a product shot and a landscape. Fast; run it on every change.",
+  "cases": [
+    {
+      "id": "lighthouse",
+      "brief": "A lighthouse keeper finds a glowing bottle on the shore. She opens it and a tiny storm escapes. She calms it with a song and the night turns clear.",
+      "target_duration_s": 24,
+      "tags": ["character", "narrative"]
+    },
+    {
+      "id": "sneaker-ad",
+      "brief": "A white running sneaker on a wet city street at night. Neon reflections ripple as it splashes through a puddle. End on the logo-free shoe in a pool of light.",
+      "target_duration_s": 12,
+      "render_settings": {"aspect_ratio": "9:16"},
+      "style_guide": {"visual_style": "glossy commercial, high contrast, neon"},
+      "tags": ["product", "vertical"]
+    },
+    {
+      "id": "alpine-dawn",
+      "brief": "Dawn over an alpine lake. Mist lifts off the water, a heron takes flight and the first sun hits the peaks.",
+      "target_duration_s": 18,
+      "style_guide": {"visual_style": "nature documentary, natural light"},
+      "tags": ["landscape"]
+    }
+  ]
+}

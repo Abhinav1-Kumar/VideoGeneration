@@ -1,0 +1,102 @@
+[project]
+name = "vidgen"
+version = "0.1.0"
+description = "Agent-based video generation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "sqlalchemy>=2.0",
+    "alembic>=1.13",
+    "pydantic[email]>=2.7",
+    "pydantic-settings>=2.3",
+    "anthropic>=0.60",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "itsdangerous>=2.2",
+    "typer>=0.12",
+    "imageio-ffmpeg>=0.5",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "httpx>=0.27",
+    "import-linter>=2.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+vg = "vidgen_cli.main:app"
+vidgen-web = "vidgen_web.server:main"
+vg-eval = "vidgen_evals.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vidgen", "src/vidgen_cli", "src/vidgen_web", "src/vidgen_chat", "src/vidgen_evals"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "UP046"]  # long prompt strings; keep Generic[T] style for now
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Body"]
+
+# ---------------------------------------------------------------------------
+# Module boundaries (run: uv run lint-imports). See docs/FINAL_STATE.md.
+# ---------------------------------------------------------------------------
+[tool.importlinter]
+root_packages = ["vidgen", "vidgen_cli", "vidgen_web", "vidgen_chat", "vidgen_evals"]
+
+[[tool.importlinter.contracts]]
+name = "Core never depends on interfaces or plugins"
+type = "forbidden"
+source_modules = ["vidgen"]
+forbidden_modules = ["vidgen_cli", "vidgen_web", "vidgen_chat", "vidgen_evals"]
+
+[[tool.importlinter.contracts]]
+name = "Interfaces and plugins only use the core's public surface"
+type = "forbidden"
+source_modules = ["vidgen_cli", "vidgen_web", "vidgen_chat", "vidgen_evals"]
+forbidden_modules = [
+    "vidgen.domain",
+    "vidgen.pipeline",
+    "vidgen.agents",
+    "vidgen.providers",
+    "vidgen.media",
+    "vidgen.events",
+    "vidgen.infra",
+]
+allow_indirect_imports = true
+
+[[tool.importlinter.contracts]]
+name = "Plugins are independent of each other"
+type = "independence"
+modules = ["vidgen_cli", "vidgen_chat", "vidgen_evals", "vidgen_web"]
+
+[[tool.importlinter.contracts]]
+name = "Core layers"
+type = "layers"
+layers = [
+    "vidgen.app",
+    "vidgen.pipeline",
+    "vidgen.agents | vidgen.media | vidgen.events",
+    "vidgen.domain",
+    "vidgen.providers | vidgen.llm | vidgen.infra",
+]
